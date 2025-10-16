@@ -1,0 +1,24 @@
+# --- Sc (hcp) starting point (Baskes-like) ---
+rc   = 6.5            # (>=6.0; 6.5 often helps stability)
+delr = 0.25          # smoother taper than 0.10
+erose_form = 2
+augt1 = 0
+ialloy = 2
+zbl(1,1) = 0
+nn2(1,1) = 1
+rho0(1)  = 1.0
+
+# EOS / pair
+Ec(1,1)   = 3.89      # eV   (Sc, Baskes)
+re(1,1)   = 3.28      # Å    (Baskes table for Sc; don't mix with 3.31)
+alpha(1,1)= 4.55 #4.49      # (Sc, Baskes)
+
+# Angular screening window
+Cmin(1,1,1) = 0.25    # start here; if still melts, try 0.34 or 0.32
+Cmax(1,1,1) = 2.80
+
+
+# No extra pair tweaks
+attrac(1,1) = 0.05
+repuls(1,1) = 0.05
+
