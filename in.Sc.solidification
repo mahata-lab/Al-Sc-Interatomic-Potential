@@ -1,0 +1,135 @@
+
+# LAMMPS input to calculate Ec, a, c, and c/a for hcp-Sc with MEAM
+
+units           metal
+atom_style      atomic
+boundary        p p p
+log log.lammps.400
+read_data Al-1Cu.lammps.dat
+
+mass            1 27   # Mass of Sc
+mass  2 44.95
+# Re-define groups since they were also cleared
+
+
+# --- INTERATOMIC POTENTIAL (Set once)
+
+pair_style      meam
+pair_coeff      * * Al-Sc.library.meam Al Sc Al-Sc.meam Al Sc
+
+neighbor        2 bin
+neigh_modify every 2 delay 10 check yes page 100000
+
+
+# Set unique log file
+
+# Now the velocity command will work
+velocity       all create 300 45789 mom yes rot no
+fix 1 all npt temp 400 400 0.10 iso 0.0 0.0 0.10
+compute peatom all pe/atom
+compute keatom all ke/atom
+compute s all stress/atom NULL
+dump mydump all custom 2000 dump.Al1Sc.solid.400 id type x y z c_peatom c_keatom       #c_s[1] c_s[2] c_s[3] c_s[4] c_s[5] c_s[6]
+dump_modify mydump element Al Sc
+
+thermo 1000
+thermo_style custom step lx ly lz press pxx pyy pzz pe temp
+timestep        0.001
+run 200000
+
+clear
+
+
+####################################################################################################################################################
+
+
+
+
+# LAMMPS input to calculate Ec, a, c, and c/a for hcp-Sc with MEAM
+
+units           metal
+atom_style      atomic
+boundary        p p p
+log log.lammps.500
+read_data Al-1Cu.lammps.dat
+
+mass            1 27   # Mass of Sc
+mass  2 44.95
+# Re-define groups since they were also cleared
+
+
+# --- INTERATOMIC POTENTIAL (Set once)
+
+pair_style      meam
+pair_coeff      * * Al-Sc.library.meam Al Sc Al-Sc.meam Al Sc
+
+neighbor        2 bin
+neigh_modify every 2 delay 10 check yes page 100000
+
+
+# Set unique log file
+
+# Now the velocity command will work
+velocity       all create 400 45789 mom yes rot no
+fix 1 all npt temp 500 500 0.10 iso 0.0 0.0 0.10
+compute peatom all pe/atom
+compute keatom all ke/atom
+compute s all stress/atom NULL
+dump mydump all custom 2000 dump.Al1Sc.solid.500 id type x y z c_peatom c_keatom       #c_s[1] c_s[2] c_s[3] c_s[4] c_s[5] c_s[6]
+dump_modify mydump element Al Sc
+
+thermo 1000
+thermo_style custom step lx ly lz press pxx pyy pzz pe temp
+timestep        0.001
+run 200000
+
+clear
+
+##########################################################################################################################################################
+
+
+
+
+
+
+
+# LAMMPS input to calculate Ec, a, c, and c/a for hcp-Sc with MEAM
+
+units           metal
+atom_style      atomic
+boundary        p p p
+log log.lammps.600
+read_data Al-1Cu.lammps.dat
+
+mass            1 27   # Mass of Sc
+mass  2 44.95
+# Re-define groups since they were also cleared
+
+
+# --- INTERATOMIC POTENTIAL (Set once)
+
+pair_style      meam
+pair_coeff      * * Al-Sc.library.meam Al Sc Al-Sc.meam Al Sc
+
+neighbor        2 bin
+neigh_modify every 2 delay 10 check yes page 100000
+
+
+# Set unique log file
+
+# Now the velocity command will work
+velocity       all create 500 45789 mom yes rot no
+fix 1 all npt temp 600 600 0.10 iso 0.0 0.0 0.10
+compute peatom all pe/atom
+compute keatom all ke/atom
+compute s all stress/atom NULL
+dump mydump all custom 2000 dump.Al1Sc.solid.600 id type x y z c_peatom c_keatom       #c_s[1] c_s[2] c_s[3] c_s[4] c_s[5] c_s[6]
+dump_modify mydump element Al Sc
+
+thermo 1000
+thermo_style custom step lx ly lz press pxx pyy pzz pe temp
+timestep        0.001
+run 250000
+
+clear
+
